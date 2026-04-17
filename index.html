@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Vibes | Great Food. Good Vibes. Perfect Coffee.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Cafe Color Palette */
+            --color-primary: #3d2b1f; /* Coffee Brown */
+            --color-accent: #daff01;  /* WinWinKit Neon Yellow for highlights */
+            --color-secondary: #f5ebe0; /* Cream/Beige */
+            --color-dark: #111113;
+            --color-text: #2d2d2d;
+            --color-text-light: #ffffff;
+            --color-muted: #6b7280;
+            
+            /* Spacing & Radii */
+            --radius-lg: 1rem;
+            --radius-md: 0.5rem;
+            --transition: all 0.3s cubic-bezier(.4, 0, .2, 1);
+            --container-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-secondary);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair+Display', serif;
+            color: var(--color-primary);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 5%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text);
+            font-weight: 500;
+            font-size: 0.94rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://api.kuse.ai/api/folder/v1/file/ac93887819a63e2754f453a751470accc5d15a03142ecf276bb0a78ad9520b5f_3547702.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            max-width: 800px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #553b2a;
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--color-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: var(--radius-lg);
+            box-shadow: 20px 20px 60px #bebebe, -20px -20px 60px #ffffff;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        /* Menu Highlights (Cards) */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .menu-card h4 {
+            font-size: 1.25rem;
+            margin: 1rem 0 0.5rem;
+            color: var(--color-primary);
+        }
+
+        .menu-card p {
+            color: var(--color-muted);
+            font-size: 0.9rem;
+        }
+
+        .price {
+            display: inline-block;
+            margin-top: 1rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            background: var(--color-secondary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 300px);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item:nth-child(1) { grid-row: span 2; }
+
+        /* Reviews */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            position: relative;
+        }
+
+        .review-card p {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .review-card .author {
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            background: white;
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .info-item {
+            margin-bottom: 2rem;
+        }
+
+        .info-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+
+        .info-item p {
+            color: var(--color-muted);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            background: #eee;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-primary);
+            color: white;
+            padding: 4rem 10% 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .about-grid, .contact-container { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .gallery-item:nth-child(1) { grid-row: auto; }
+            section { padding: 4rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">CAFE VIBES</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <a href="https://wa.me/919447719983" class="btn btn-whatsapp" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;">Order Now</a>
+    </nav>
+
+    <header class="hero">
+        <h1>Great Food. Good Vibes. Perfect Coffee.</h1>
+        <p>A cozy cafe in Ernakulam serving delicious food, refreshing drinks, and memorable moments.</p>
+        <div class="cta-buttons">
+            <a href="#menu" class="btn btn-primary">View Menu</a>
+            <a href="https://wa.me/919447719983" class="btn btn-whatsapp">Order via WhatsApp</a>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="about-grid">
+            <img src="https://api.kuse.ai/api/folder/v1/file/30b41df46551218ff9bc06b219cccda64785b9109c601a821c8561924c656925_3547718.jpeg" alt="Cafe Vibes Interior" class="about-img">
+            <div class="about-content">
+                <div class="section-title" style="text-align: left; margin-bottom: 2rem;">
+                    <h2>Our Story</h2>
+                </div>
+                <h3>Experience the Vibe</h3>
+                <p>Located in the heart of Eroor, Cafe Vibes is more than just a coffee shop. It's a place where friendly owners welcome you into a comfortable atmosphere filled with great music and a relaxing ambience.</p>
+                <p>We believe that high-quality food shouldn't come with a high price tag. Our mission is to provide affordable, delicious meals and drinks that bring people together.</p>
+                <a href="#contact" class="btn btn-primary" style="display: inline-block; margin-top: 1rem;">Visit Us Today</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" style="background: rgba(255,255,255,0.5);">
+        <div class="section-title">
+            <h2>Menu Highlights</h2>
+            <p>Our most popular items loved by the community.</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <h4>Pocket Shawarma</h4>
+                <p>Grilled chicken with garlic sauce in a pocket-sized pita.</p>
+                <span class="price">₹120</span>
+            </div>
+            <div class="menu-card">
+                <h4>Zinger Cheese Burger</h4>
+                <p>Crispy chicken fillet with melting cheese and fresh veggies.</p>
+                <span class="price">₹150</span>
+            </div>
+            <div class="menu-card">
+                <h4>Sharjah Shake</h4>
+                <p>The classic Malabar special shake with bananas and nuts.</p>
+                <span class="price">₹80</span>
+            </div>
+            <div class="menu-card">
+                <h4>Beef Stew & Bread</h4>
+                <p>Slow-cooked traditional beef stew served with warm bread.</p>
+                <span class="price">₹180</span>
+            </div>
+            <div class="menu-card">
+                <h4>Fresh Lime Mojito</h4>
+                <p>Refreshing mint and lime sparkler on ice.</p>
+                <span class="price">₹90</span>
+            </div>
+            <div class="menu-card">
+                <h4>Ginger Tea</h4>
+                <p>Perfectly brewed tea with a kick of fresh ginger.</p>
+                <span class="price">₹20</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="section-title">
+            <h2>Cafe Gallery</h2>
+            <p>A glimpse into the life and food at Cafe Vibes.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://api.kuse.ai/api/folder/v1/file/ad1f646ab005a8d80a4181512ec688831da3796740b4be83ee144a0f587e3569_3547707.jpeg" alt="Food Highlights">
+            </div>
+            <div class="gallery-item">
+                <img src="https://api.kuse.ai/api/folder/v1/file/ac93887819a63e2754f453a751470accc5d15a03142ecf276bb0a78ad9520b5f_3547702.jpeg" alt="Coffee and Burger">
+            </div>
+            <div class="gallery-item">
+                <img src="https://api.kuse.ai/api/folder/v1/file/30b41df46551218ff9bc06b219cccda64785b9109c601a821c8561924c656925_3547718.jpeg" alt="Customer Ambience">
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" style="background: var(--color-primary); color: white;">
+        <div class="section-title">
+            <h2 style="color: white;">What Our Customers Say</h2>
+            <p style="color: rgba(255,255,255,0.7);">Real feedback from our happy visitors.</p>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <p>"Great ambience and service. The Sharjah shake is a must-try here. Very friendly owners!"</p>
+                <div class="author">— Arjun K.</div>
+            </div>
+            <div class="review-card">
+                <p>"Amazing food quality at such affordable prices. The beef stew and bread reminded me of home."</p>
+                <div class="author">— Sneha M.</div>
+            </div>
+            <div class="review-card">
+                <p>"The best place in Eroor to hang out with friends. Good music and even better coffee."</p>
+                <div class="author">— Rahul S.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-title">
+            <h2>Find Us</h2>
+            <p>Visit us or order for pickup/delivery.</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="info-item">
+                    <h4>Location</h4>
+                    <p>X8CP+QM7, Eroor Rd, Kappattikavu, Eroor South,<br>Ernakulam, Kerala 682306</p>
+                </div>
+                <div class="info-item">
+                    <h4>Phone</h4>
+                    <p>+91 94477 19983</p>
+                </div>
+                <div class="info-item">
+                    <h4>Opening Hours</h4>
+                    <p>Open Daily: 10:00 AM – 12:00 AM</p>
+                </div>
+                <div class="info-item">
+                    <h4>Service Options</h4>
+                    <p>Dine-in • Kerbside pickup • No-contact delivery</p>
+                </div>
+                <a href="https://wa.me/919447719983" class="btn btn-whatsapp" style="display: inline-flex; width: auto;">Chat on WhatsApp</a>
+            </div>
+            <div class="map-placeholder">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.563462410886!2d76.3262445!3d9.9712574!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0873a4b659c631%3A0xc33d671a5c6020!2sCafe%20Vibes!5e0!3m2!1sen!2sin!4v1713360000000!5m2!1sen!2sin" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span class="footer-logo">CAFE VIBES</span>
+        <p>Eroor, Ernakulam, Kerala</p>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Google Maps</a>
+        </div>
+        <p style="font-size: 0.8rem; opacity: 0.6; margin-top: 2rem;">&copy; 2026 Cafe Vibes. All rights reserved.</p>
+    </footer>
+
+    <a href="https://wa.me/919447719983" class="whatsapp-float" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.938 3.659 1.434 5.633 1.435h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+</body>
+</html>
